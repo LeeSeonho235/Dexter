@@ -202,7 +202,8 @@ def default_launcher(socket_path: str, log_path: str) -> subprocess.Popen:
         "--checkpoint", str(auto_config.POLICY_CHECKPOINT),
         "--device", auto_config.POLICY_DEVICE,
         "--idle-timeout-s", str(auto_config.POLICY_IDLE_TIMEOUT_S),
-        "--nice", str(auto_config.POLICY_NICE),
+        "--nice", str(min(auto_config.POLICY_START_NICE, auto_config.POLICY_NICE)),
+        "--ready-nice", str(auto_config.POLICY_NICE),
         "--parent-pid", str(os.getpid()),
         "--cleanup-dir", os.path.dirname(socket_path),
     ]

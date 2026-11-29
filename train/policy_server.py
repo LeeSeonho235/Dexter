@@ -147,13 +147,27 @@ def _watch_parent(parent_pid: int, cleanup_dir: str | None) -> None:
             os._exit(0)
 
 
+def raise_nice_to(target: int) -> int | None:
+    """이 프로세스의 nice를 target까지 올린다(우선순위를 낮춘다). 이미 target 이상이면 그대로 둔다. 새 nice를 돌려주고, 실패하면 None.
+    올리기만 한다: 내리는 것은 권한이 없어 실패한다."""
+    try:
+        current = os.getpriority(os.PRIO_PROCESS, 0)
+        if current < target:
+            os.nice(target - current)
+        return os.getpriority(os.PRIO_PROCESS, 0)
+    except OSError as err:
+        print(f"nice 올리기 실패(계속): {err}", file=sys.stderr)
+        return None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--socket", required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--idle-timeout-s", type=float, default=600.0)
-    parser.add_argument("--nice", type=int, default=19)
+    parser.add_argument("--nice", type=int, default=19, help="시작할 때 올리는 nice(기동 구간)")
+    parser.add_argument("--ready-nice", type=int, default=None, help="소켓 연결을 받은 직후(READY 직전) nice를 이 값까지 올린다. 안 주면 그대로")
     parser.add_argument("--parent-pid", type=int, default=0, help="0이면 부모를 확인하지 않는다")
     parser.add_argument("--cleanup-dir", help="끝날 때 지울 폴더(소켓이 들어 있는 0700 폴더)")
     parser.add_argument("--chunk-mode", default="predict", choices=["predict", "loop"])
@@ -200,6 +214,9 @@ def main(argv: list[str] | None = None) -> int:
             print("no client connected in time; exiting", flush=True)
             reason = "no_client"
             return 1
+        if args.ready_nice is not None:
+            # 모델 읽기(기동 구간)가 끝났다. 이제부터는 서버 시뮬레이션 틱을 방해하지 않게 낮은 우선순위로 돈다.
+            print(f"nice -> {raise_nice_to(args.ready_nice)}", flush=True)
         with conn:
             reason = serve(conn, policy.predict_chunk, args.idle_timeout_s, ready_info)
         print(f"exit: {reason}", flush=True)
