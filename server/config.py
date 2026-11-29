@@ -97,7 +97,7 @@ WORKSPACE_Z_M = (0.015, 0.12)
 #             이후에는 손이 움직인 양 × 이득만큼 목표를 옮긴다. 손이 화면 밖으로 나가면 로봇은 멈추고, 다시 들어와
 #             연속으로 보이면 그 순간이 새 기준점이 된다(마우스를 들어 옮기는 것과 같다). 방향은 현재 보기 방위각 기준이다.
 # "absolute": 손 위치 = 로봇 위치(위의 HAND_IMG_*, ROBOT_* 대응). 보기 방위각을 쓰지 않는 월드 고정 방향.
-MAPPING_MODE = "relative"
+MAPPING_MODE = "absolute"
 
 # 웹캠 영상 가로 / 세로. 손 y 이동을 가로 길이 단위로 바꿀 때 쓴다(hand 메시지에는 영상 크기가 없다).
 # web/src/hand/config.js의 VIDEO_WIDTH_PX / VIDEO_HEIGHT_PX와 같아야 한다(server/tests/test_mapping_relative.py가 확인).

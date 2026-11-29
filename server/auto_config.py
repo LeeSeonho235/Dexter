@@ -14,6 +14,10 @@ POLICY_DEVICE = "cpu"
 # 공용 서버(46명 로그인)라서 낮은 우선순위(nice)와 스레드 2개로 돌린다. train/evaluate.py와 같은 값.
 POLICY_NICE = 19
 POLICY_THREADS = 2
+# 기동 구간(모델 읽기)만 쓰는 nice. nice 19는 load가 높은 공용 서버에서 CPU를 거의 못 받아 기동이 47초 넘게 걸렸다.
+# 정책 프로세스는 이 값으로 시작하고, 소켓 연결을 받은 직후(READY 직전) POLICY_NICE로 올린다(nice를 올리는 것은 일반 사용자도 할 수 있다).
+# POLICY_NICE와 같거나 크면 기동도 처음부터 POLICY_NICE로 돈다(예전 동작).
+POLICY_START_NICE = 10
 
 # ★ 마지막 요청(AUTO가 끝나며 보내는 PING 포함) 뒤 이 시간(s) 동안 쓰지 않으면 정책 프로세스가 스스로 끝난다.
 POLICY_IDLE_TIMEOUT_S = 600.0
