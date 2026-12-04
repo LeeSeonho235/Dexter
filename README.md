@@ -16,6 +16,8 @@ https://github.com/user-attachments/assets/d4b08faf-a42d-4572-90bb-a4b5d8c553f1
 
 ![성공률 비교: 기준 62%, 교정 68%, 추가 시연 88%](docs/img/r1_results.png)
 
+시연 영상 (2배속, 누르면 재생): [① 실패 - 블록을 집지 못함](docs/video/dexter_1_fail.mp4) · [② 놓쳤다가 다시 집어 성공](docs/video/dexter_2_fail_then_success.mp4) · [③ 성공 - 한 번에 집어 목표에 놓음](docs/video/dexter_3_success.mp4)
+
 ### 지금 되는 것
 
 - **3단계 마법사 화면:** 1 녹화 → 2 학습(Colab) → 3 테스트·교정. 2단계 화면이 Colab 1번 셀에 붙여 넣을 코드(Colab 셀 생성기)와 예상 학습 시간을 만들어 준다 → [docs/10-colab.md](docs/10-colab.md)
